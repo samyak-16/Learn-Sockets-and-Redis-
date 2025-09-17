@@ -1,0 +1,29 @@
+valkey is a drop and replacement of redis , uses same sdk and is open-source
+
+
+ Redis - can be used for rate limiting  of the requests :) eg is coded below in index.js
+
+
+Traditional db like moongose , postgress .. are not ment for high - throughput datas : (Real time  fast I/O of datas ) The db will blast hahahah
+
+
+express-middleware and app.use() : https://chatgpt.com/share/686265c4-9f0c-800b-8284-bed7a6d547c6
+
+
+WebSockets (protocal for full duplex ) : Introduction   : https://chatgpt.com/share/68639821-e9c0-800b-8f15-9943858acd20
+
+
+
+And how whole backend server is just inside a (req,res)=>{...} - callback 
+
+how socketIo needs actual server rathe than a wrapper or a helper function : https://chatgpt.com/share/6863a245-5be4-800b-89d3-c69dfa5b074d
+
+
+
+
+Mounting express to htpp.createServer() : https://chatgpt.com/share/6863a6e7-0f48-800b-a852-ac2d25f3334b
+
+Summary of Mounting : Here when we do http.createServer(app) ; // app is just a function as app(req,res){...} So whenever a req comes to a server the hppt transmits the req to app which is a express server or can say a req handler .  And under the hood express manages the route , middleware and everything . Is it ? Deep down internally App  also runs on raw http ? (Just like if .. else ) haha 
+
+
+// Redis Pub Sub superb explanitaion : https://chatgpt.com/share/6870da7c-e63c-800b-95a9-4b743b82e576

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <div>
+        <input type="text" placeholder="Type your message" id="message-input" />
+        <button id="send-button">Send</button>
+      </div>
+      <div class="messages">
+        <ul id="message-container">
+          <li>Test</li>
+        </ul>
+      </div>
+
+      <div id="checkbox-container"></div>
+    </div>
+  </body>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const messageContainer = document.getElementById('message-container');
+    socket.on('server-message', (msg) => {
+      const li = document.createElement('li');
+      li.innerText = msg;
+
+      messageContainer.appendChild(li);
+    });
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+
+    sendButton.addEventListener('click', () => {
+      const msg = messageInput.value;
+      //          event-name , data
+      socket.emit('message', msg);
+    });
+
+    socket.on('update-checkBox', (data) => {
+      const checkbox = document.getElementById(data.id);
+      checkbox.checked = data.value;
+    });
+
+    socket.on('allCheckBoxState', (state) => {
+      state.forEach((value, index) => {
+        const checkBox = document.getElementById(`index-${index}`);
+        checkBox.checked = value;
+      });
+    });
+    const checkboxes = new Array(1000).fill(false);
+
+    const checkboxContainer = document.getElementById('checkbox-container');
+    console.log(checkboxes);
+
+    checkboxes.forEach((checkbox, index) => {
+      const input = document.createElement('input');
+      input.setAttribute('type', 'checkbox');
+      input.id = `index-${index}`;
+      // input.checked = true
+      input.addEventListener('change', (e) => {
+        socket.emit('checkbox-value', {
+          id: input.id,
+          value: input.checked,
+          index,
+        });
+      });
+      checkboxContainer.appendChild(input);
+    });
+  </script>
+</html>
